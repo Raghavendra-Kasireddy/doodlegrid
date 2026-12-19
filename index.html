@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DoodleGrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-DjiOLM3d.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BEdIa9DF.css">
+  </head>
+  <body>
+    <header class="toolbar" id="toolbar" role="toolbar" aria-label="DoodleGrid tools">
+      <div class="toolbar-body">
+        <div class="toolbar-group">
+          <button
+            type="button"
+            class="tool-btn"
+            data-tool="select"
+            data-tooltip="Select & Resize"
+            aria-label="Select and resize"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 3l14 9-6.5 1.5L9 20z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn active"
+            data-tool="pen"
+            data-tooltip="Pen"
+            aria-label="Pen"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z" />
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+              <path d="M2 2l7.586 7.586" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            data-tool="eraser"
+            data-tooltip="Eraser"
+            aria-label="Eraser"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+              <path d="M22 21H7" />
+              <path d="m5 11 9 9" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            data-tool="text"
+            data-tooltip="Text"
+            aria-label="Text"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 7 4 4 20 4 20 7" />
+              <line x1="9" y1="20" x2="15" y2="20" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            data-tool="line"
+            data-tooltip="Line"
+            aria-label="Line"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="5" y1="19" x2="19" y2="5" />
+            </svg>
+          </button>
+
+          <div class="shapes-wrapper">
+            <button
+              type="button"
+              class="tool-btn"
+              id="btn-shapes"
+              data-tooltip="Shapes (Rect, Ellipse, Arrow)"
+              aria-label="Shapes"
+              aria-expanded="false"
+            >
+              <svg id="shapes-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="8" height="8" rx="1.5" />
+                <circle cx="16.5" cy="16.5" r="4.5" />
+                <line x1="14" y1="10" x2="20" y2="4" />
+                <polyline points="15.5 4 20 4 20 8.5" />
+              </svg>
+            </button>
+
+            <div class="shapes-menu" id="shapes-menu" hidden>
+              <button
+                type="button"
+                class="tool-btn"
+                data-tool="rectangle"
+                data-tooltip="Rectangle"
+                aria-label="Rectangle"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="5" width="16" height="14" rx="2" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="tool-btn"
+                data-tool="ellipse"
+                data-tooltip="Ellipse"
+                aria-label="Ellipse"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="12" rx="9" ry="7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="tool-btn"
+                data-tool="arrow"
+                data-tooltip="Arrow"
+                aria-label="Arrow"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="19" x2="19" y2="5" />
+                  <polyline points="9 5 19 5 19 15" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <div class="toolbar-group">
+          <label class="color-picker" data-tooltip="Sketch color" aria-label="Sketch color">
+            <input type="color" id="sketch-color" value="#1e1e2e" />
+            <span class="color-label">Ink</span>
+          </label>
+
+          <label class="color-picker" data-tooltip="Background color" aria-label="Background color">
+            <input type="color" id="bg-color" value="#fdfbf7" />
+            <span class="color-label">BG</span>
+          </label>
+        </div>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <div class="toolbar-group">
+          <button
+            type="button"
+            class="tool-btn"
+            id="btn-undo"
+            data-tooltip="Undo (Ctrl+Z)"
+            aria-label="Undo"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7v6h6" />
+              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            id="btn-redo"
+            data-tooltip="Redo (Ctrl+Y)"
+            aria-label="Redo"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 7v6h-6" />
+              <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            id="btn-clear"
+            data-tooltip="Clear board"
+            aria-label="Clear board"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            id="btn-export"
+            data-tooltip="Export PNG (Ctrl+S)"
+            aria-label="Export PNG"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <span class="toolbar-divider toggle-divider" aria-hidden="true"></span>
+
+      <button
+        type="button"
+        class="tool-btn toggle-btn"
+        id="btn-toggle-toolbar"
+        data-tooltip="Collapse menu"
+        aria-label="Toggle menu"
+        aria-expanded="true"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="zoom-badge" id="zoom-badge" title="Click to reset zoom (Ctrl+0)">100%</div>
+
+    <canvas id="board"></canvas>
+  </body>
+</html>
